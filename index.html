@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENDIBOURE — Distribution de carburant depuis 1968</title>
+  <meta name="description" content="Commandez votre carburant au meilleur prix chez MENDIBOURE, distributeur depuis plus de 50 ans. Livraison rapide dans le Pays Basque et les Landes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+    /* ══════════════════════════════════════════
+       VARIABLES
+    ══════════════════════════════════════════ */
+    :root {
+      --red:         #ae0909;
+      --red-h:       #c81010;
+      --green:       #007f19;
+      --green-h:     #009920;
+      --dark:        #111111;
+      --dark-2:      #1a1a1a;
+      --dark-3:      #222222;
+      --light:       #f5f4f1;
+      --light-2:     #eceae5;
+      --white:       #ffffff;
+      --body-text:   #222222;
+      --muted:       #777777;
+      --muted-inv:   rgba(255,255,255,0.55);
+      --border-d:    rgba(255,255,255,0.1);
+      --border-l:    rgba(0,0,0,0.1);
+      --ease:        cubic-bezier(0.16, 1, 0.3, 1);
+      --spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* ══════════════════════════════════════════
+       RESET
+    ══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--white);
+      color: var(--body-text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    /* ══════════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════════ */
+    .r { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .r.on { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.07s; }
+    .d2 { transition-delay: 0.14s; }
+    .d3 { transition-delay: 0.21s; }
+    .d4 { transition-delay: 0.28s; }
+    .d5 { transition-delay: 0.35s; }
+
+    /* ══════════════════════════════════════════
+       LAYOUT
+    ══════════════════════════════════════════ */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ══════════════════════════════════════════
+       TYPOGRAPHY HELPERS
+    ══════════════════════════════════════════ */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .tag::before { content: ''; width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+    .tag--red  { color: var(--red);   background: rgba(174,9,9,0.1);   border: 1px solid rgba(174,9,9,0.22);   }
+    .tag--red::before  { background: var(--red); }
+    .tag--green{ color: var(--green); background: rgba(0,127,25,0.1);  border: 1px solid rgba(0,127,25,0.22);  }
+    .tag--green::before{ background: var(--green); }
+    .tag--inv  { color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); }
+    .tag--inv::before  { background: rgba(255,255,255,0.6); }
+
+    .h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+    }
+    .lead {
+      font-size: 15px;
+      line-height: 1.75;
+      margin-top: 14px;
+      max-width: 520px;
+    }
+
+    /* ══════════════════════════════════════════
+       BUTTONS
+    ══════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 100px;
+      border: none;
+      transition: transform 0.3s var(--spring), box-shadow 0.3s, background 0.22s;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97) !important; }
+    .btn-ico {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      transition: transform 0.3s var(--spring);
+    }
+    .btn:hover .btn-ico { transform: translate(2px,-2px) scale(1.1); }
+
+    .btn-red   { background: var(--red);   color: #fff; }
+    .btn-red:hover   { background: var(--red-h);   transform: translateY(-2px); box-shadow: 0 10px 32px rgba(174,9,9,0.3); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-h); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,127,25,0.3); }
+    .btn-outline-w {
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      border: 1.5px solid rgba(255,255,255,0.25);
+    }
+    .btn-outline-w:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.5); }
+    .btn-outline-d {
+      background: transparent;
+      color: var(--dark);
+      border: 1.5px solid rgba(0,0,0,0.18);
+    }
+    .btn-outline-d:hover { background: var(--dark); color: #fff; }
+
+    /* ══════════════════════════════════════════
+       NAV — full-width top bar
+    ══════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      background: rgba(17,17,17,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-d);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(17,17,17,0.98);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+    .nav-inner {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .nav-logo {
+      flex-shrink: 0;
+      margin-right: auto;
+    }
+    .nav-logo img {
+      height: 38px;
+      width: auto;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 20px;
+    }
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.07); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--red);
+      padding: 9px 18px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.22s, transform 0.3s var(--spring);
+    }
+    .nav-cta:hover { background: var(--red-h); transform: scale(1.03); }
+
+    /* burger */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-right: 12px;
+    }
+    .burger i {
+      display: block; width: 18px; height: 1.5px;
+      background: #fff; border-radius: 2px;
+      transform-origin: center;
+      transition: transform 0.35s var(--spring), opacity 0.22s;
+    }
+    .burger.open i:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger.open i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .burger.open i:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* mobile menu */
+    .mob {
+      position: fixed; inset: 0; z-index: 199;
+      background: rgba(15,15,15,0.97);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+    }
+    .mob.open { opacity: 1; pointer-events: all; }
+    .mob a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 28px; font-weight: 800;
+      color: #fff; padding: 10px 32px;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), color 0.2s;
+    }
+    .mob.open a { opacity: 1; transform: none; }
+    .mob.open a:nth-child(1) { transition-delay: 0.04s; }
+    .mob.open a:nth-child(2) { transition-delay: 0.08s; }
+    .mob.open a:nth-child(3) { transition-delay: 0.12s; }
+    .mob.open a:nth-child(4) { transition-delay: 0.16s; }
+    .mob.open a:nth-child(5) { transition-delay: 0.20s; }
+    .mob.open a:nth-child(6) { transition-delay: 0.24s; }
+    .mob.open a:nth-child(7) { transition-delay: 0.28s; }
+    .mob a:hover { color: var(--red); }
+
+    /* ══════════════════════════════════════════
+       HERO — plein écran, camions
+    ══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('camions+de+livraison+entrepots+Mendiboure-1920w.webp') center / cover no-repeat;
+      will-change: transform;
+    }
+    /* Overlay: obscurcit fortement à gauche, libère l'image à droite */
+    .hero-ovl {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(100deg,
+          rgba(10,10,10,0.90) 0%,
+          rgba(10,10,10,0.75) 42%,
+          rgba(10,10,10,0.35) 70%,
+          rgba(10,10,10,0.05) 100%),
+        linear-gradient(to top, rgba(10,10,10,0.55) 0%, transparent 40%);
+    }
+    /* Barre verticale rouge à gauche */
+    .hero-redbar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: var(--red);
+    }
+    .hero-body {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1200px;
+      margin: 0 auto; padding: 0 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-left { max-width: 580px; }
+    /* Ligne "depuis 1968" stylée */
+    .hero-since {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .hero-since-line {
+      width: 48px; height: 2px;
+      background: var(--red);
+    }
+    .hero-since-txt {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(38px, 5vw, 68px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      margin-bottom: 10px;
+    }
+    .hero h1 .accent-red   { color: var(--red); }
+    .hero h1 .accent-green { color: var(--green); }
+    /* Ligne rouge sous le h1 */
+    .hero-rule {
+      width: 64px; height: 3px;
+      background: linear-gradient(to right, var(--red), var(--green));
+      margin: 20px 0 22px;
+      border-radius: 2px;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.72;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Badges flottants (stats) */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      padding: 20px 28px;
+      text-align: right;
+      width: 220px;
+    }
+    .hero-badge-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .hero-badge-num.red   { color: var(--red); }
+    .hero-badge-num.green { color: var(--green-h); }
+    .hero-badge-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* grain sur le hero */
+    .hero-grain {
+      position: absolute; inset: 0; z-index: 1;
+      pointer-events: none; opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px;
+    }
+
+    /* ══════════════════════════════════════════
+       VALUES — fond clair
+    ══════════════════════════════════════════ */
+    .values {
+      background: var(--white);
+      border-top: 3px solid var(--dark);
+      border-bottom: 1px solid var(--light-2);
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .val {
+      padding: 44px 36px;
+      border-right: 1px solid var(--light-2);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: background 0.25s;
+    }
+    .val:last-child { border-right: none; }
+    .val:hover { background: var(--light); }
+    .val-ico {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .val-ico--red   { background: rgba(174,9,9,0.09); }
+    .val-ico--green { background: rgba(0,127,25,0.09); }
+    .val-ico svg {
+      width: 18px; height: 18px; fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .val-ico--red   svg { stroke: var(--red); }
+    .val-ico--green svg { stroke: var(--green); }
+    .val h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px; font-weight: 800;
+      color: var(--dark); letter-spacing: -0.02em;
+    }
+    .val p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* ══════════════════════════════════════════
+       COMBUSTIBLES — fond sombre
+    ══════════════════════════════════════════ */
+    .combustibles {
+      background: var(--dark);
+      padding: 100px 0;
+    }
+    .sec-head { margin-bottom: 52px; }
+    .sec-head .h2 { color: #fff; }
+    .sec-head .lead { color: rgba(255,255,255,0.5); }
+
+    /* Double-bezel card */
+    .dbc {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 22px;
+      padding: 4px;
+      transition: border-color 0.3s;
+    }
+    .dbc:hover { border-color: rgba(174,9,9,0.4); }
+    .dbc-in {
+      background: var(--dark-3);
+      border-radius: 19px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      height: 100%; display: flex; flex-direction: column;
+    }
+    .dbc img {
+      width: 100%; object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+    .dbc:hover img { transform: scale(1.04); }
+    .dbc-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .dbc-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red); margin-bottom: 7px;
+    }
+    .dbc h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px; font-weight: 800;
+      color: #fff; letter-spacing: -0.02em; margin-bottom: 9px;
+    }
+    .dbc p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; flex: 1; }
+    .dbc-lnk {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700;
+      color: var(--red); margin-top: 16px;
+      transition: gap 0.25s var(--spring);
+    }
+    .dbc-lnk:hover { gap: 10px; }
+
+    .comb-grid {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: 12px;
+    }
+    .comb-grid .dbc:nth-child(1) { grid-row: 1 / 3; }
+    /* Image pleine hauteur + texte en overlay */
+    .comb-grid .dbc:nth-child(1) .dbc-in {
+      position: relative;
+      height: 100%;
+    }
+    .comb-grid .dbc:nth-child(1) img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: unset;
+      flex: unset;
+    }
+    .comb-grid .dbc:nth-child(1) .dbc-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 55%, transparent 100%);
+      border-radius: 0 0 19px 19px;
+      padding: 28px 24px 24px;
+      flex: unset;
+    }
+    .comb-grid .dbc:nth-child(2) img,
+    .comb-grid .dbc:nth-child(3) img { aspect-ratio: 16/9; }
+
+    /* ══════════════════════════════════════════
+       LUBRIFIANTS — fond clair
+    ══════════════════════════════════════════ */
+    .lubrifiants {
+      background: var(--light);
+      padding: 100px 0;
+    }
+    .lubrifiants .sec-head .h2 { color: var(--dark); }
+    .lubrifiants .sec-head .lead { color: var(--muted); }
+
+    .lubri-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .lubri-card {
+      background: var(--white);
+      border: 1px solid var(--light-2);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s;
+    }
+    .lubri-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.1); }
+    .lubri-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform 0.55s var(--ease); }
+    .lubri-card:hover img { transform: scale(1.03); }
+    .lubri-body { padding: 28px; }
+    .lubri-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 7px;
+    }
+    .lubri-body h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px; font-weight: 800;
+      color: var(--dark); letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .lubri-body p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ══════════════════════════════════════════
+       TRANSPORT — plein écran sombre
+    ══════════════════════════════════════════ */
+    .transport {
+      position: relative;
+      min-height: 460px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .transport-bg {
+      position: absolute; inset: 0;
+      background: url('https://le-de.cdn-website.com/c99f896ee7494fcfaf62f3577942c563/dms3rep/multi/opt/camions+Mendiboure+entrepo-t-698w.jpg') center / cover no-repeat;
+    }
+    .transport-ovl {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.65) 55%, rgba(10,10,10,0.2) 100%);
+    }
+    /* bande verte à gauche */
+    .transport-greenbar {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 5px; background: var(--green);
+    }
+    .transport-body {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1200px;
+      margin: 0 auto; padding: 80px 48px;
+    }
+    .transport-stat {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(70px, 11vw, 128px);
+      font-weight: 900; color: #fff;
+      letter-spacing: -0.04em; line-height: 1;
+    }
+    .transport-stat em { color: var(--green-h); font-style: normal; }
+    .transport-lbl {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-top: 6px; margin-bottom: 24px;
+    }
+    .transport-txt {
+      font-size: 16px; color: rgba(255,255,255,0.7);
+      max-width: 440px; line-height: 1.72;
+    }
+
+    /* ══════════════════════════════════════════
+       COLLECTE DE LAIT — fond blanc
+    ══════════════════════════════════════════ */
+    .collecte {
+      background: var(--white);
+      padding: 100px 0;
+      border-top: 1px solid var(--light-2);
+    }
+    .collecte-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .collecte-left .h2 { color: var(--dark); margin-bottom: 18px; }
+    .collecte-left p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 12px; }
+    .collecte-left strong { color: var(--dark); }
+    .badge-24 {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,127,25,0.09);
+      border: 1px solid rgba(0,127,25,0.25);
+      color: var(--green); font-family: 'Montserrat', sans-serif;
+      font-size: 12px; font-weight: 700;
+      padding: 8px 16px; border-radius: 100px; margin-top: 12px;
+    }
+    .stats-col { display: flex; flex-direction: column; gap: 14px; }
+    .stat-card {
+      background: var(--light);
+      border: 1px solid var(--light-2);
+      border-radius: 16px; padding: 24px 28px;
+      border-left: 4px solid var(--green);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .stat-card:hover { transform: translateX(4px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 40px; font-weight: 900;
+      color: var(--dark); letter-spacing: -0.03em; line-height: 1;
+    }
+    .stat-num em { color: var(--green); font-style: normal; }
+    .stat-desc { font-size: 13px; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+
+    /* ══════════════════════════════════════════
+       ZONE — fond sombre
+    ══════════════════════════════════════════ */
+    .zone {
+      background: var(--dark-2);
+      padding: 100px 0;
+    }
+    .zone .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .zone-left .h2 { color: #fff; margin-bottom: 16px; }
+    .zone-left p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 28px; }
+    .zone-map {
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .zone-map img { width: 100%; }
+
+    /* ══════════════════════════════════════════
+       CONTACT — fond clair
+    ══════════════════════════════════════════ */
+    .contact {
+      background: var(--light);
+      padding: 100px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .contact-info .h2 { color: var(--dark); margin-bottom: 12px; }
+    .contact-info .lead { color: var(--muted); margin-bottom: 32px; }
+
+    .info-list { display: flex; flex-direction: column; gap: 16px; }
+    .info-row { display: flex; gap: 14px; align-items: flex-start; }
+    .info-ico {
+      width: 38px; height: 38px;
+      background: rgba(174,9,9,0.09);
+      border: 1px solid rgba(174,9,9,0.18);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-ico svg { width: 15px; height: 15px; stroke: var(--red); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .info-lbl { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .info-val { font-size: 14px; color: var(--dark); line-height: 1.5; }
+    .info-val a { color: var(--dark); transition: color 0.2s; }
+    .info-val a:hover { color: var(--red); }
+
+    .hours-box {
+      margin-top: 24px;
+      background: var(--white);
+      border: 1px solid var(--light-2);
+      border-radius: 12px; padding: 18px 22px;
+    }
+    .hours-title { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .hr { display: flex; justify-content: space-between; font-size: 12px; color: var(--body-text); padding: 5px 0; border-bottom: 1px solid var(--light-2); }
+    .hr:last-child { border-bottom: none; }
+    .hr .g { color: var(--green); font-weight: 700; }
+
+    /* Form */
+    .form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fg { display: flex; flex-direction: column; gap: 5px; }
+    .fg label { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .fg input, .fg textarea, .fg select {
+      font-family: 'Raleway', sans-serif; font-size: 14px;
+      color: var(--dark);
+      background: var(--white);
+      border: 1.5px solid var(--light-2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      outline: none; resize: vertical;
+      transition: border-color 0.22s, box-shadow 0.22s;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(174,9,9,0.1);
+    }
+    .fg input::placeholder, .fg textarea::placeholder { color: #aaa; }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    .footer {
+      background: var(--dark);
+      border-top: 3px solid var(--red);
+      padding: 48px 0 32px;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 32px; margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-d);
+    }
+    .footer-logo img { height: 40px; }
+    .footer-motto {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 500; font-style: italic;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bot { display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 12px; color: rgba(255,255,255,0.35); transition: color 0.2s; }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .wrap { padding: 0 24px; }
+      .hero-body { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { max-width: 100%; }
+      .comb-grid { grid-template-columns: 1fr; }
+      .comb-grid .dbc:nth-child(1) { grid-row: auto; }
+      .comb-grid .dbc:nth-child(1) img { aspect-ratio: 16/9; }
+      .lubri-grid { grid-template-columns: 1fr; }
+      .collecte-grid { grid-template-columns: 1fr; gap: 48px; }
+      .zone .wrap { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-top { flex-direction: column; gap: 16px; text-align: center; }
+      .footer-bot { flex-direction: column; gap: 10px; text-align: center; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .val:nth-child(2) { border-right: none; }
+      .val:nth-child(3), .val:nth-child(4) { border-top: 1px solid var(--light-2); }
+      .form-row { grid-template-columns: 1fr; }
+      .transport-body { padding: 72px 24px; }
+    }
+    @media (max-width: 520px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .val { border-right: none; border-bottom: 1px solid var(--light-2); }
+      .val:last-child { border-bottom: none; }
+      .val:nth-child(3) { border-top: none; }
+      .hero h1 { font-size: 34px; }
+      .hero-ctas { flex-direction: column; align-items: flex-start; }
+      .hero-body { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mob" id="mob">
+  <a href="#accueil"      onclick="closeMob()">Accueil</a>
+  <a href="#combustibles" onclick="closeMob()">Combustibles</a>
+  <a href="#lubrifiants"  onclick="closeMob()">Lubrifiants</a>
+  <a href="#transport"    onclick="closeMob()">Transport</a>
+  <a href="#collecte"     onclick="closeMob()">Collecte de lait</a>
+  <a href="#zone"         onclick="closeMob()">Notre zone</a>
+  <a href="#contact"      onclick="closeMob()">Contact</a>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#accueil" class="nav-logo">
+      <img src="logo-removebg-preview.png" alt="Mendiboure" height="38">
+    </a>
+    <nav class="nav-links">
+      <a href="#combustibles">Combustibles</a>
+      <a href="#lubrifiants">Lubrifiants</a>
+      <a href="#transport">Transport</a>
+      <a href="#collecte">Collecte de lait</a>
+      <a href="#zone">Notre zone</a>
+    </nav>
+    <button class="burger" id="burger" onclick="toggleMob()" aria-label="Menu">
+      <i></i><i></i><i></i>
+    </button>
+    <a href="#contact" class="nav-cta">Contactez-nous</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-ovl"></div>
+  <div class="hero-redbar"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-since r" id="hs1">
+        <div class="hero-since-line"></div>
+        <span class="hero-since-txt">Depuis 1968 · Pays Basque &amp; Landes</span>
+      </div>
+      <h1 class="r d1" id="hs2">
+        Transport &amp;<br>
+        distribution de<br>
+        <span class="accent-red">produits</span><br>
+        <span class="accent-green">pétroliers</span>
+      </h1>
+      <div class="hero-rule r d2" id="hs3"></div>
+      <p class="hero-sub r d2" id="hs4">
+        Omniprésent dans le Pays basque et le sud des Landes,
+        nous livrons carburants, combustibles et lubrifiants
+        depuis plus de 55 ans.
+      </p>
+      <div class="hero-ctas r d3" id="hs5">
+        <a href="#contact" class="btn btn-red">
+          Contactez-nous
+          <span class="btn-ico">↗</span>
+        </a>
+        <a href="#combustibles" class="btn btn-outline-w">
+          Nos services ↓
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right r d2" id="hs6">
+      <div class="hero-badge">
+        <div class="hero-badge-num red">55+</div>
+        <div class="hero-badge-lbl">ans d'expérience</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-num green">15</div>
+        <div class="hero-badge-lbl">camions spécialisés</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-num">ISO</div>
+        <div class="hero-badge-lbl">certifié 9001</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="values-grid wrap" style="padding-left:0;padding-right:0;max-width:100%;">
+    <div class="val r">
+      <div class="val-ico val-ico--red">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+      </div>
+      <h3>100&nbsp;% local</h3>
+      <p>Ancré dans le territoire basque et landais depuis notre création</p>
+    </div>
+    <div class="val r d1">
+      <div class="val-ico val-ico--green">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3>Réactivité</h3>
+      <p>Livraison rapide, disponible 7j/7 pour certains services</p>
+    </div>
+    <div class="val r d2">
+      <div class="val-ico val-ico--red">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Fiabilité</h3>
+      <p>55 ans d'expertise et un parc de 15 camions spécialisés</p>
+    </div>
+    <div class="val r d3">
+      <div class="val-ico val-ico--green">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      </div>
+      <h3>Certifié ISO&nbsp;9001</h3>
+      <p>Qualité garantie et processus certifiés</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMBUSTIBLES -->
+<section class="combustibles" id="combustibles">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag tag--inv r">Fioul · Gasoil · Carburant</div>
+      <h2 class="h2 r d1">Nos combustibles<br>pour tous vos besoins</h2>
+      <p class="lead r d2">Particuliers ou professionnels, nous livrons le carburant adapté à votre activité dans toute la région.</p>
+    </div>
+    <div class="comb-grid">
+      <div class="dbc r">
+        <div class="dbc-in">
+          <img src="https://le-de.cdn-website.com/md/slip/dms3rep/multi/opt/34321-471w.jpg" alt="Fioul domestique" loading="lazy">
+          <div class="dbc-body">
+            <div class="dbc-tag">Particuliers &amp; Professionnels</div>
+            <h3>Fioul domestique</h3>
+            <p>Fioul domestique et biofioul de qualité supérieure, livré directement chez vous.</p>
+            <a href="#contact" class="dbc-lnk">En savoir plus →</a>
+          </div>
+        </div>
+      </div>
+      <div class="dbc r d1">
+        <div class="dbc-in">
+          <img src="https://le-de.cdn-website.com/c99f896ee7494fcfaf62f3577942c563/dms3rep/multi/opt/tracteur-471w.jpg" alt="GNR agricole" loading="lazy">
+          <div class="dbc-body">
+            <div class="dbc-tag">Agriculteurs &amp; Industriels</div>
+            <h3>Gasoil &amp; GNR</h3>
+            <p>Gazole non routier (GNR) et GNR EXTREM pour vos engins agricoles et industriels.</p>
+            <a href="#contact" class="dbc-lnk">En savoir plus →</a>
+          </div>
+        </div>
+      </div>
+      <div class="dbc r d2">
+        <div class="dbc-in">
+          <img src="https://le-de.cdn-website.com/c99f896ee7494fcfaf62f3577942c563/dms3rep/multi/opt/pompe+carburant-471w.jpg" alt="Carburant" loading="lazy">
+          <div class="dbc-body">
+            <div class="dbc-tag">Tous moteurs</div>
+            <h3>Carburant</h3>
+            <p>SP95, SP98, diesel, E5 bioéthanol, AdBlue — quel que soit votre moteur.</p>
+            <a href="#contact" class="dbc-lnk">En savoir plus →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LUBRIFIANTS -->
+<section class="lubrifiants" id="lubrifiants">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag tag--green r">Huiles &amp; Graisses industrielles</div>
+      <h2 class="h2 r d1">Transport rapide<br>de lubrifiants industriels</h2>
+      <p class="lead r d2">Avec nous, ça ne coince jamais. Marques reconnues, livraison dans les meilleurs délais.</p>
+    </div>
+    <div class="lubri-grid">
+      <div class="lubri-card r">
+        <img src="https://le-de.cdn-website.com/c99f896ee7494fcfaf62f3577942c563/dms3rep/multi/opt/huile+industrielle-630w.jpg" alt="Huile industrielle" loading="lazy">
+        <div class="lubri-body">
+          <div class="lubri-tag">Hydraulique · Moteur · Transmission</div>
+          <h3>Huile industrielle</h3>
+          <p>Aucune friction. Quels que soient vos équipements, nous avons l'huile qu'il vous faut.</p>
+        </div>
+      </div>
+      <div class="lubri-card r d1">
+        <img src="https://le-de.cdn-website.com/c99f896ee7494fcfaf62f3577942c563/dms3rep/multi/opt/graisse+industrielle+-630w.jpeg" alt="Graisse industrielle" loading="lazy">
+        <div class="lubri-body">
+          <div class="lubri-tag">Marques premium</div>
+          <h3>Graisse industrielle</h3>
+          <p>Les meilleures graisses du marché pour assurer le bon fonctionnement de vos machines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORT -->
+<section class="transport" id="transport">
+  <div class="transport-bg"></div>
+  <div class="transport-ovl"></div>
+  <div class="transport-greenbar"></div>
+  <div class="transport-body">
+    <div class="transport-stat r"><em>15</em> camions</div>
+    <div class="transport-lbl r d1">Notre flotte spécialisée</div>
+    <p class="transport-txt r d2">Des produits pétroliers à livrer ? C'est simple et rapide : nous fournissons toute la région grâce à notre parc de 15 camions, disponibles pour des livraisons rapides et sécurisées.</p>
+  </div>
+</section>
+
+<!-- COLLECTE DE LAIT -->
+<section class="collecte" id="collecte">
+  <div class="wrap">
+    <div class="collecte-grid">
+      <div class="collecte-left">
+        <div class="tag tag--green r">Un service unique</div>
+        <h2 class="h2 r d1">Collecte<br>de lait</h2>
+        <p class="r d2">Nos 3 camions remorques équipés de citernes alimentaires et isothermes récoltent le lait de vache dans toute la région, livré ensuite aux usines laitières comme <strong>Danone</strong>.</p>
+        <p class="r d3">Nous collectons jusqu'à 15 milliards de litres de lait par an auprès des producteurs locaux.</p>
+        <div class="badge-24 r d4">⏱ Disponibles 24h/24 et 7j/7</div>
+      </div>
+      <div class="stats-col">
+        <div class="stat-card r">
+          <div class="stat-num"><em>3</em> camions</div>
+          <div class="stat-desc">Remorques équipées de citernes alimentaires et isothermes</div>
+        </div>
+        <div class="stat-card r d1">
+          <div class="stat-num"><em>15</em> Mds</div>
+          <div class="stat-desc">Litres de lait collectés chaque année auprès des producteurs locaux</div>
+        </div>
+        <div class="stat-card r d2">
+          <div class="stat-num"><em>24/7</em></div>
+          <div class="stat-desc">Disponibilité totale pour vos besoins en transport de lait</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONE -->
+<section class="zone" id="zone">
+  <div class="wrap">
+    <div class="zone-left r">
+      <div class="tag tag--green">Notre territoire</div>
+      <h2 class="h2">Zone d'intervention<br>Pays Basque &amp; Landes</h2>
+      <p>Omniprésent dans le Pays Basque et le sud des Landes, Mendiboure assure la livraison dans toute la région. Contactez-nous pour vérifier la couverture dans votre secteur.</p>
+      <a href="#contact" class="btn btn-green">
+        Vérifier ma zone
+        <span class="btn-ico">→</span>
+      </a>
+    </div>
+    <div class="zone-map r d2">
+      <img src="https://le-de.cdn-website.com/c99f896ee7494fcfaf62f3577942c563/dms3rep/multi/opt/zone+intervention+Landes+et+Pays-Basque-478w.jpg"
+           alt="Zone d'intervention Mendiboure" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="tag tag--red r">Parlons-nous</div>
+        <h2 class="h2 r d1">Contactez<br>Mendiboure</h2>
+        <p class="lead r d2">Une question, un devis ou une livraison urgente ? Notre équipe vous répond rapidement.</p>
+        <div class="info-list">
+          <div class="info-row r d2">
+            <div class="info-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.37 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.28 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><div class="info-lbl">Téléphone</div><div class="info-val"><a href="tel:+33559297606">05 59 29 76 06</a></div></div>
+          </div>
+          <div class="info-row r d3">
+            <div class="info-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div><div class="info-lbl">Email</div><div class="info-val"><a href="mailto:transports@mendiboure.com">transports@mendiboure.com</a></div></div>
+          </div>
+          <div class="info-row r d4">
+            <div class="info-ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><div class="info-lbl">Adresse</div><div class="info-val">755 Errobi Lan Eremuko Bidea<br>64250 Itxassou, France</div></div>
+          </div>
+        </div>
+        <div class="hours-box r d5">
+          <div class="hours-title">Horaires d'ouverture</div>
+          <div class="hr"><span>Lundi — Vendredi</span><span>08:00 – 12:30 / 13:30 – 18:00</span></div>
+          <div class="hr"><span>Week-end</span><span>Fermé</span></div>
+          <div class="hr"><span>Collecte de lait</span><span class="g">24h/24 – 7j/7</span></div>
+        </div>
+      </div>
+
+      <form class="form r d1" onsubmit="return false;">
+        <div class="form-row">
+          <div class="fg"><label for="nom">Nom</label><input type="text" id="nom" placeholder="Votre nom"></div>
+          <div class="fg"><label for="prenom">Prénom</label><input type="text" id="prenom" placeholder="Votre prénom"></div>
+        </div>
+        <div class="fg"><label for="email">Email</label><input type="email" id="email" placeholder="votre@email.com"></div>
+        <div class="fg"><label for="tel">Téléphone</label><input type="tel" id="tel" placeholder="06 00 00 00 00"></div>
+        <div class="fg">
+          <label for="svc">Service souhaité</label>
+          <select id="svc">
+            <option value="">Sélectionnez un service</option>
+            <option>Fioul domestique</option>
+            <option>Gasoil / GNR</option>
+            <option>Carburant</option>
+            <option>Huile industrielle</option>
+            <option>Graisse industrielle</option>
+            <option>Transport de produits pétroliers</option>
+            <option>Collecte de lait</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="fg"><label for="msg">Message</label><textarea id="msg" rows="5" placeholder="Décrivez votre besoin..."></textarea></div>
+        <button type="submit" class="btn btn-red" style="width:100%;justify-content:center;font-size:14px;padding:15px;">
+          Envoyer ma demande
+          <span class="btn-ico">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="#accueil" class="footer-logo">
+        <img src="logo-removebg-preview.png" alt="Mendiboure" height="40">
+      </a>
+      <p class="footer-motto">"L'énergie est notre avenir, économisons-la !"</p>
+    </div>
+    <div class="footer-bot">
+      <p class="footer-copy">&copy; 2024 SARL MENDIBOURE — Tous droits réservés</p>
+      <div class="footer-links">
+        <a href="#">Mentions légales</a>
+        <a href="#">Vie privée</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Scroll reveal */
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+  /* Hero immediate reveal */
+  ['hs1','hs2','hs3','hs4','hs5','hs6'].forEach((id, i) => {
+    setTimeout(() => { const el = document.getElementById(id); if (el) el.classList.add('on'); }, 180 + i * 110);
+  });
+
+  /* Nav scroll */
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), { passive: true });
+
+  /* Hero parallax */
+  const hBg = document.getElementById('heroBg');
+  addEventListener('scroll', () => {
+    if (scrollY < innerHeight * 1.2) hBg.style.transform = `translateY(${scrollY * 0.25}px)`;
+  }, { passive: true });
+
+  /* Hamburger */
+  const burger = document.getElementById('burger');
+  const mob    = document.getElementById('mob');
+  function toggleMob() {
+    const o = mob.classList.toggle('open');
+    burger.classList.toggle('open');
+    document.body.style.overflow = o ? 'hidden' : '';
+  }
+  function closeMob() {
+    mob.classList.remove('open');
+    burger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>

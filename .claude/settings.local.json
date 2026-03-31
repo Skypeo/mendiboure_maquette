@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx skills:*)",
+      "WebFetch(domain:www.mendiboure.com)",
+      "Bash(curl -s \"https://www.mendiboure.com/\")",
+      "Bash(grep -oP '\\(05\\\\s?59|email|@|facebook|instagram|linkedin|tel:|href=\"\"\"\"tel:|href=\"\"\"\"mailto:|href=\"\"\"\"\\(https?://\\)?\\(?:www\\\\.\\)?[a-z]+\\\\.[a-z]{2,}\\)\"\"\"\"')",
+      "Bash(dir \"C:/Users/monke/OneDrive/Bureau/mendiboure\")"
+    ]
+  }
+}
